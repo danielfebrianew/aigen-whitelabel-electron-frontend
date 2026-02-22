@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Remove-Item -Recurse -Force ''src/app/\\(auth\\)''; Remove-Item -Recurse -Force ''src/app/accounts''; Remove-Item -Recurse -Force ''src/app/reports''; Remove-Item -Recurse -Force ''src/app/scheduler''; Write-Output ''Done''\")",
+      "Bash(powershell -Command \"Remove-Item -Force ''src/store/authSlice.ts''; Remove-Item -Force ''src/store/accountSlice.ts''; Remove-Item -Force ''src/store/reportSlice.ts''; Write-Output ''Done''\")",
+      "Bash(powershell -Command \"Remove-Item -Force ''src/providers/AuthProvider.tsx''; Remove-Item -Force ''src/components/common/AccountSelect.tsx''; Remove-Item -Force ''src/components/layout/AppNavbar.tsx''; Write-Output ''Done''\")",
+      "Bash(npm run build:*)",
+      "Bash(powershell -Command \"Remove-Item -Force ''src/services/api.ts''; Write-Output ''Done''\")",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(ffmpeg:*)"
+    ]
+  }
+}

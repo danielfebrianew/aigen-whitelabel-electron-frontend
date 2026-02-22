@@ -1,7 +1,5 @@
 // lib/fetch.ts
 
-import { ApiResponse } from "@/types/api";
-
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 // Helper function untuk handle fetch response
@@ -53,13 +51,6 @@ const fetchWithDefaults = async (
       ...options.headers,
     },
   });
-
-  // Intercept untuk handle 401
-  if (response.status === 401) {
-    if (typeof window !== "undefined" && !window.location.pathname.includes("/auth")) {
-      // Redirect atau handle unauthorized
-    }
-  }
 
   return response;
 };

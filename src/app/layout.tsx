@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import StoreProvider from '@/providers/StoreProvider';
-import AuthProvider from "@/providers/AuthProvider";
+import { AppNavbar } from "@/components/layout/AppNavbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Novus Next Gen",
-  description: "AI Generator for Affiliate Videos by Novus Academy",
+  title: "AI Generator App",
+  description: "AI Generator App",
 };
 
 export default function RootLayout({
@@ -28,9 +28,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning={true}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <StoreProvider>
-          <AuthProvider>
+          <AppNavbar />
+          <main className="min-h-screen pt-20" style={{ backgroundColor: '#051F20' }}>
             {children}
-          </AuthProvider>
+          </main>
         </StoreProvider>
       </body>
     </html>

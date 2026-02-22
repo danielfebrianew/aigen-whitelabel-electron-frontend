@@ -38,7 +38,41 @@ export interface VideoJobDetail {
 
 // 4. API Response wrapper
 export interface GalleryResponse {
-  jobs: GalleryJobSummary[]; 
+  jobs: GalleryJobSummary[];
+  meta: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}
+
+// 5. Pro Video job shapes
+export interface ProJobSummary {
+  id: string;
+  jobId: string;
+  productName: string;
+  thumbnailUrl: string | null;
+  status: string;
+  createdAt: string;
+  videoCount: number;
+}
+
+export interface ProJobDetail {
+  id: string;
+  jobId: string;
+  productName: string;
+  productDescription: string | null;
+  thumbnailUrl: string | null;
+  imageUrl: string | null;
+  generatedPrompt: string | null;
+  status: string;
+  resultUrls: string[] | null;
+  createdAt: string;
+}
+
+export interface ProGalleryResponse {
+  jobs: ProJobSummary[];
   meta: {
     total: number;
     page: number;
