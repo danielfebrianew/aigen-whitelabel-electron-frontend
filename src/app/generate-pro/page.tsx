@@ -302,7 +302,7 @@ export default function GenerateProPage() {
     cleanupSSE();
     lastPositiveProgressRef.current = 0;
     dispatch(setProLoading(true));
-    dispatch(setProSimulatedProgress(1));
+    dispatch(setProSimulatedProgress(14));
     dispatch(setProProgressMsg(''));
     dispatch(setProGeneratedPrompt(null));
     dispatch(setProResultUrls(null));
